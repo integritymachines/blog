@@ -1,15 +1,15 @@
 ---
 import BlogPost from '../components/BlogPost.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-const allPosts = Object.values(import.meta.glob('./posts/*.md', { eager: true }));
-
-function compareDates(a: any, b: any) {
-	return new Date(b.frontmatter.pubDate).getTime() - new Date(a.frontmatter.pubDate).getTime();
-}
+import { publications } from '../publications';
+const posts = [...publications].sort((a, b) =>
+	b.article.frontmatter.pubDate.localeCompare(a.article.frontmatter.pubDate));
 ---
 
 <BaseLayout pageTitle="Integrity Machines">
 	<ul class="post-list">
-		{allPosts.sort(compareDates).map((post: any) => <BlogPost url={post.url} title={post.frontmatter.title} date={post.frontmatter.pubDate} />)}
+		{posts.map(({ slug, article: { frontmatter } }) =>
+			<BlogPost url={`/posts/${slug}/`} title={frontmatter.title} date={frontmatter.pubDate} />
+		)}
 	</ul>
 </BaseLayout>

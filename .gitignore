@@ -2,6 +2,7 @@
 dist/
 # generated types
 .astro/
+src/generated/post-versions/
 
 # dependencies
 node_modules/

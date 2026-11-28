@@ -1,7 +1,7 @@
 # Repository Guidelines
 
 ## Project Structure & Module Organization
-The Astro application lives in `src/`: use `pages/` for route-level `.astro` files and Markdown posts, `components/` for reusable UI fragments, `layouts/` for page shells, and `styles/` for shared CSS. Static assets go in `public/` (served verbatim). Generated output lands in `dist/` after a build—do not edit it manually. Global configuration, including Markdown and math rendering, sits in `astro.config.mjs`.
+Editable Markdown articles live in `posts/`. In `src/`, use `pages/` for routes, `components/` for reusable UI fragments, `layouts/` for page shells, and `styles/` for shared CSS. Static assets go in `public/`. The build generates `src/generated/post-versions/` and `dist/` from the Markdown and full Git history.
 
 ## Build, Test, and Development Commands
 - `npm install` – install dependencies once per environment.
@@ -20,4 +20,4 @@ There is no automated test suite yet. Validate changes by running `npm run build
 Commits should be concise, lower-case summaries (e.g., `update favicon`, `smol updates`). Group related edits together rather than stacking tiny commits. For pull requests, include: the change summary, testing notes (`dev`, `build`, or `preview` runs), and screenshots/GIFs for visual tweaks. Link issues when relevant and call out any follow-up tasks explicitly.
 
 ## Math & Markdown Notes
-Math macros are declared in `astro.config.mjs`; prefer reusing existing definitions and request additions via PR review if needed. Use fenced code blocks with language hints for syntax highlighting, and keep frontmatter minimal (`title`, `description`, optional `pubDate`).
+Math macros are declared in `astro.config.mjs`; prefer reusing existing definitions and request additions via PR review if needed. Use fenced code blocks with language hints for syntax highlighting, and keep frontmatter minimal (`title`, `pubDate`, optional `description`).

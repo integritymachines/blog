@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
 
-const { frontmatter } = Astro.props;
+const { frontmatter, slug, revisions, revision, archived = false } = Astro.props;
 const asList = (value: string | string[] | undefined, fallback: string) =>
     (Array.isArray(value) ? value : [value ?? fallback])
         .map((item) => String(item).trim().replace(/^@/, ""))
@@ -10,10 +10,9 @@ const asList = (value: string | string[] | undefined, fallback: string) =>
 const authors = asList(frontmatter.author ?? frontmatter.authors, "oliverbeige");
 const affiliations = asList(frontmatter.affiliation ?? frontmatter.affiliations, "integritymachines");
 const published = frontmatter.pubDate.substring(0, 10);
-const slug = Astro.url.pathname.split("/").filter(Boolean).at(-1);
-const version = String(frontmatter.version ?? "1.0");
-const versionSlug = `v${version.replace(/[^a-zA-Z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
-const historyUrl = `https://github.com/integritymachines/blog/commits/master/src/pages/posts/${slug}.md`;
+const github = "https://github.com/integritymachines/blog";
+const articleUrl = `/posts/${slug}/`;
+const isHandle = (value: string) => /^[a-z\d]+(?:-[a-z\d]+)*$/i.test(value);
 ---
 <BaseLayout
     pageTitle={frontmatter.title}
@@ -35,7 +34,7 @@ const historyUrl = `https://github.com/integritymachines/blog/commits/master/src
                         {authors.map((handle, index) => (
                             <>
                                 {index > 0 && ", "}
-                                <a href={`https://github.com/${handle}`}>@{handle}</a>
+                                {isHandle(handle) ? <a href={`https://github.com/${handle}`}>@{handle}</a> : handle}
                             </>
                         ))}
                     </dd>
@@ -46,17 +45,43 @@ const historyUrl = `https://github.com/integritymachines/blog/commits/master/src
                         {affiliations.map((handle, index) => (
                             <>
                                 {index > 0 && ", "}
-                                <a href={`https://github.com/${handle}`}>@{handle}</a>
+                                {isHandle(handle) ? <a href={`https://github.com/${handle}`}>@{handle}</a> : handle}
                             </>
                         ))}
                     </dd>
                 </div>
                 <div>
                     <dt>Version</dt>
-                    <dd><a id={versionSlug} href={historyUrl}>{version}</a></dd>
+                    <dd>{revision ? <a id={revision.id} href={`${articleUrl}${revision.id}/`}>{revision.version}</a> : "Unpublished"}</dd>
                 </div>
             </dl>
+            <p>
+                {archived
+                    ? <a href={articleUrl}>Latest version</a>
+                    : <a href={`${github}/edit/master/posts/${slug}.md`}>Edit on GitHub</a>}
+            </p>
+            {revisions.length > 0 && (
+                <details id="versions">
+                    <summary>Version history</summary>
+                    <ul>
+                        {[...revisions].reverse().map((entry) => (
+                            <li>
+                                <a href={`${articleUrl}${entry.id}/`}>v{entry.version}</a>
+                                {" · "}
+                                <time datetime={entry.timestamp}>{entry.timestamp.slice(0, 10)}</time>
+                                {" · "}
+                                <a href={`${github}/blob/${entry.commit}/${entry.path}`}>Source at {entry.commit.slice(0, 7)}</a>
+                            </li>
+                        ))}
+                    </ul>
+                </details>
+            )}
         </header>
         <slot />
     </article>
 </BaseLayout>
+<script is:inline>
+    if (new URLSearchParams(location.search).has("versions")) {
+        document.getElementById("versions")?.setAttribute("open", "");
+    }
+</script>
