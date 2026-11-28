@@ -1,5 +1,22 @@
 # Publishing guide
 
+## Draft from a discussion
+
+Use `/blog` in the chat where the topic is being discussed to request a first draft. Supply a title and abstract when you have them.
+
+```text
+/blog
+/blog as "Do votes count", "A minor clerical error can have material consequences for parliamentary presentation"
+```
+
+For `/blog as "Title", "Abstract"`, use the first string as the title and the second as the body of an **Abstract** section. With plain `/blog`, propose a working title from the discussion.
+
+1. Draft the article in Markdown using the [post template](post-template.md). Use the source discussion as the starting point.
+2. Carry over the sources and calculations the argument depends on. Preserve the inputs and assumptions needed to reproduce the calculations. Flag claims that still need checking and identify any missing sources or inputs.
+3. Identify what the human author contributed and what the LLM contributed where that distinction matters. Use the discussion as evidence for attribution and flag unclear cases.
+4. Leave a separate **Hand notes** section for the author's commentary. Place it after the main text and before the citations.
+5. Return the draft in the source chat for review. Open a draft pull request when the author asks to put the draft in the repository. Publication requires the author's approval.
+
 ## Edit or publish
 
 - To revise an article, use **Edit on GitHub** on the latest version, or edit its file in `posts/`. Commit to `master` or open a pull request.

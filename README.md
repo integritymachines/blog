@@ -2,6 +2,8 @@
 
 The source for Integrity Machines research notes and technical writing. The site is a small, static [Astro](https://astro.build) project with Markdown posts and MathML rendering.
 
+To turn a discussion into an article, send `/blog` in the source chat and follow the [drafting guide](docs/PUBLISHING.md#draft-from-a-discussion).
+
 ## Local development
 
 Use Node.js 22 or newer.
