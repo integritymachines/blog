@@ -241,6 +241,12 @@ $$
 \end{gathered}}
 $$
 
+## 7. Hand notes
+
+While the name might hint at an international relations context, the world peace impossibility conjecture and its parochialism corollary are really contributions to foundational design theory, with global unity just one of its applications. Informally put, it says that any accumulation of objects that becomes "too big" in any useful sense will either become too cumbersome to maintain or should be broken into its constituent parts, and that preexisting clusters can help with the breaking apart. This pretty much follows, and formalizes, Herb Simon's *Architecture of Complexity* approach, expressed in two "idea spaces": a knowledge space and a belief space. It mirrors many similar ideas across epistemic boundaries. Olson's *Logic of Collective Action*, Hayek's *Use of Knowledge in Society*, or Ostrom's *Governing the Commons* come to mind. Alexander's *Pattern Language* builds on it.
+
+The impetus for putting this in formal language is simply that while the motivation to decompose a seemingly unsolvable problem into smaller, more tractable parts seems straightforward, the *how exactly* and the *into which parts exactly* are typically left as exercises to the reader and don't seem to follow any kind of scientific logic. But a design problem or a workflow or a mathematical program might easily be composed of dozens or hundreds of moving parts, turning the *how to decompose* or *how to recompose* into complex design problems on their own. Just as a tangible example, chip design requires solving about a dozen of combinatorial optimization problems, from component placement to clock synchronization. But the actual order in which these problems should be tackled creates its own combinatorial optimization problem that can have material effect on the cost and makespan of such a design project. This, how to take things apart and how to put them back in together, is ultimately what the WPIC tackles.
+
 ## Cites
 
 * Ockham, *Summa Logicae* (c. 1323). Parsimony.
