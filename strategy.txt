@@ -1,0 +1,30 @@
+Integrity Machines Publications — Strategy
+v0.1 | 2026-11-28 | GPT-6.2
+Status: A APPROVED.
+
+AMBITION
+Maintain a durable, accessible publication venue for Integrity Machines research notes and technical writing with stable citations and inspectable revisions.
+
+RATIONALE
+Research artifacts should remain readable, attributable and citable as their contents evolve. A static site backed by Git provides inspectable source and release lineage.
+
+SCOPE
+Editorial publication, rendering, article assets, versioned citations, site maintenance and deployment. Substantive research and canonical kernels remain with originating projects.
+
+APPROACH
+Publish controlled Markdown articles through a stable slug, review metadata and claims, validate builds and preserve version-specific URLs and source commits.
+
+ACTORS, ROLES, AUTHORITIES (ARA)
+Human authors retain attribution and publication authority; technical maintainers implement and verify the site; reviewers check domain claims; readers consume and cite publications. Proposed Engine Room mapping: A authorizes release, S prepares, R controls.
+
+STOCKS, FLOWS, TRANSFORMATIONS (SFT)
+Stocks: Markdown articles, assets, templates, source history and generated site. Flows: authorized manuscripts to review to build to deployment to readers. Transformations: editing, rendering, version indexing and validation.
+
+PRINCIPLES
+Stable URLs and exact version citation; correct attribution; accessible rendering; preservation of prior published versions.
+
+CONSTRAINTS
+Astro static architecture and existing publication guide; source and asset permissions; no release merely because an artifact is publishable.
+
+ENDPOINT
+Continuously maintain a functioning publication service with reproducible releases, valid links, readable mathematics and citable history. No finite project termination established.
