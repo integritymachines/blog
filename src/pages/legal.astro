@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout pageTitle="Legal" description="Operator, contact and legal information for Integrity Machines Publications.">
+	<h1>Legal</h1>
+
+	<h2>Operator and contact / <span lang="de">Anbieter und Kontakt</span></h2>
+	<address>
+		Oliver Beige<br />
+		Jollystr 57<br />
+		76137 Karlsruhe<br />
+		Germany / <span lang="de">Deutschland</span>
+	</address>
+	<p><a href="mailto:blog@integritymachines.com">blog@integritymachines.com</a></p>
+
+	<section aria-labelledby="legal-en">
+		<h2 id="legal-en">English</h2>
+		<p>This blog is a noncommercial publication. It offers no goods or services for sale.</p>
+		<p>This site does not use tracking cookies.</p>
+		<p>The operators of linked websites are responsible for their own content.</p>
+	</section>
+
+	<section lang="de" aria-labelledby="legal-de">
+		<h2 id="legal-de">Impressum und rechtliche Hinweise</h2>
+		<p>Dieses Blog ist ein nichtkommerzielles Publikationsprojekt. Es werden keine Waren oder Dienstleistungen zum Kauf angeboten.</p>
+		<p>Diese Website verwendet keine Tracking-Cookies.</p>
+		<p>Für die Inhalte verlinkter Websites sind deren jeweilige Anbieter verantwortlich.</p>
+	</section>
+</BaseLayout>
