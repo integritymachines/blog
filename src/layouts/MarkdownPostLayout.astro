@@ -50,12 +50,13 @@ const isHandle = (value: string) => /^[a-z\d]+(?:-[a-z\d]+)*$/i.test(value);
                         ))}
                     </dd>
                 </div>
-                <div>
-                    <dt>Version</dt>
-                    <dd>{revision ? <a id={revision.id} href={`${articleUrl}${revision.id}/`}>{revision.version}</a> : "Unpublished"}</dd>
-                </div>
             </dl>
+        </header>
+        <slot />
+        <footer class="article-versions">
             <p>
+                Version {revision ? <a id={revision.id} href={`${articleUrl}${revision.id}/`}>{revision.version}</a> : "unpublished"}
+                {" · "}
                 {archived
                     ? <a href={articleUrl}>Latest version</a>
                     : <a href={`${github}/edit/master/posts/${slug}.md`}>Edit on GitHub</a>}
@@ -76,12 +77,19 @@ const isHandle = (value: string) => /^[a-z\d]+(?:-[a-z\d]+)*$/i.test(value);
                     </ul>
                 </details>
             )}
-        </header>
-        <slot />
+        </footer>
     </article>
 </BaseLayout>
 <script is:inline>
     if (new URLSearchParams(location.search).has("versions")) {
-        document.getElementById("versions")?.setAttribute("open", "");
+        const versionHistory = document.getElementById("versions");
+        versionHistory?.setAttribute("open", "");
+        versionHistory?.scrollIntoView();
     }
 </script>
+<style>
+    .article-versions {
+        margin-top: 3rem;
+        border-top: 1px solid var(--grey);
+    }
+</style>
