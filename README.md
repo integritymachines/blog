@@ -20,7 +20,7 @@ npm run build
 
 ## Publish an article
 
-1. Copy [`docs/post-template.md`](docs/post-template.md) to `src/pages/posts/<slug>.md`.
+1. Copy [`docs/post-template.md`](docs/post-template.md) to `posts/<slug>.md`.
 2. Fill in the frontmatter and write the article in Markdown.
 3. Put article-specific images in `public/images/<slug>/` and reference them from `/images/<slug>/...`.
 4. Run the checks above and preview the production build with `npm run preview`.
@@ -34,7 +34,7 @@ See [`docs/PUBLISHING.md`](docs/PUBLISHING.md) for the editorial and technical c
 public/                 Static fonts, icons, images, and video
 src/components/         Reusable Astro components
 src/layouts/            Page and article layouts
-src/pages/posts/        Published Markdown articles
+posts/                  Editable Markdown articles
 src/styles/             Shared styles
 ```
 

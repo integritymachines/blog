@@ -1,0 +1,19 @@
+---
+import MarkdownPostLayout from '../../../layouts/MarkdownPostLayout.astro';
+import { archivedArticle, publications } from '../../../publications';
+
+export function getStaticPaths() {
+  return publications.flatMap(({ slug, revisions }) => revisions.map((revision) => ({
+    params: { slug, version: revision.id },
+    props: { revision, revisions },
+  })));
+}
+
+const { slug, version } = Astro.params;
+const { revision, revisions } = Astro.props;
+const { Content, frontmatter } = archivedArticle(slug, version);
+---
+
+<MarkdownPostLayout {frontmatter} {slug} {revisions} {revision} archived>
+  <Content />
+</MarkdownPostLayout>

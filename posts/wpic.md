@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/MarkdownPostLayout.astro
 title: The World Peace Impossibility Conjecture
 shorthand: WPIC
 description: A sufficiently heterogeneous knowledge space does not admit a parsimonious partition of order one.
@@ -8,7 +7,6 @@ author:
   - "@oliverbeige"
 affiliation:
   - "@integritymachines"
-version: "1.0"
 ---
 
 ## Abstract
