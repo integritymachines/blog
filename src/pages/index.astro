@@ -1,18 +1,3 @@
 ---
-import BlogPost from '../components/BlogPost.astro';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { publications } from '../publications';
-const posts = [...publications].sort((a, b) =>
-	b.article.frontmatter.pubDate.localeCompare(a.article.frontmatter.pubDate));
+return Astro.redirect('https://github.com/integritymachines/blog');
 ---
-
-<BaseLayout pageTitle="Integrity Machines">
-	<h1>Publications</h1>
-	<p>Research notes and technical writing from Integrity Machines.</p>
-
-	<ul class="post-list">
-		{posts.map(({ slug, article: { frontmatter } }) =>
-			<BlogPost url={`/posts/${slug}/`} title={frontmatter.title} date={frontmatter.pubDate} />
-		)}
-	</ul>
-</BaseLayout>

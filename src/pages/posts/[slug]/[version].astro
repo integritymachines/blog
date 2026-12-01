@@ -1,19 +1,13 @@
 ---
-import MarkdownPostLayout from '../../../layouts/MarkdownPostLayout.astro';
-import { archivedArticle, publications } from '../../../publications';
+import { publications } from '../../../publications';
 
 export function getStaticPaths() {
   return publications.flatMap(({ slug, revisions }) => revisions.map((revision) => ({
     params: { slug, version: revision.id },
-    props: { revision, revisions },
+    props: { revision },
   })));
 }
 
-const { slug, version } = Astro.params;
-const { revision, revisions } = Astro.props;
-const { Content, frontmatter } = archivedArticle(slug, version);
+const { revision } = Astro.props;
+return Astro.redirect(`https://github.com/integritymachines/blog/blob/${revision.commit}/${revision.path}`);
 ---
-
-<MarkdownPostLayout {frontmatter} {slug} {revisions} {revision} archived>
-  <Content />
-</MarkdownPostLayout>
