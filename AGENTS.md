@@ -14,9 +14,11 @@ Editable Markdown articles live in `posts/`. In `src/`, use `pages/` for routes,
 Follow Astro/Prettier defaults: two-space indentation in Markdown, CSS, and JavaScript; tabs are acceptable inside existing `.astro` markup—match surrounding code. Name components in PascalCase (e.g., `Navigation.astro`), layouts in PascalCase, and Markdown posts in kebab-case with publication dates encoded in frontmatter. Keep CSS class names lowercase-hyphenated. Co-locate shared styles in `src/styles/global.css` and import them explicitly.
 
 ## Testing Guidelines
-There is no automated test suite yet. Validate changes by running `npm run build` followed by `npm run preview` and checking critical routes (`/`, `/posts/*`). For math-heavy posts, confirm formulas render as expected in both light and dark themes. When adding new content, lint prose for broken links and ensure images referenced in Markdown exist in `public/`.
+Run `npm test` for the publication tests. Validate changes by running `npm run build` followed by `npm run preview` and checking critical routes (`/`, `/posts/*`). The site redirects to GitHub. Inspect the actual Markdown there, including math in light and dark themes. Run `npm run verify:live` after deployment. When adding new content, lint prose for broken links and ensure images referenced in Markdown exist in `public/`.
 
 ## Commit & Pull Request Guidelines
+Follow `docs/PUBLISHING.md` for editorial review. Keep drafts private until the author requests public staging. Require explicit author approval for the exact article revision before merging.
+
 Commits should be concise, lower-case summaries (e.g., `update favicon`, `smol updates`). Group related edits together rather than stacking tiny commits. For pull requests, include: the change summary, testing notes (`dev`, `build`, or `preview` runs), and screenshots/GIFs for visual tweaks. Link issues when relevant and call out any follow-up tasks explicitly.
 
 ## Math & Markdown Notes
