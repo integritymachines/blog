@@ -1,18 +1,10 @@
 ---
-import MarkdownPostLayout from '../../../layouts/MarkdownPostLayout.astro';
 import { publications } from '../../../publications';
 
 export function getStaticPaths() {
-  return publications.map((publication) => ({
-    params: { slug: publication.slug },
-    props: { publication },
-  }));
+  return publications.map(({ slug }) => ({ params: { slug } }));
 }
 
-const { publication } = Astro.props;
-const { slug, article: { Content, frontmatter }, revisions } = publication;
+const { slug } = Astro.params;
+return Astro.redirect(`https://github.com/integritymachines/blog/blob/master/posts/${slug}.md`);
 ---
-
-<MarkdownPostLayout {frontmatter} {slug} {revisions} revision={revisions.at(-1)}>
-  <Content />
-</MarkdownPostLayout>
