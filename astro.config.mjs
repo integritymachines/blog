@@ -11,6 +11,7 @@ generatePostVersions();
 export default defineConfig({
 	site: 'https://blog.integritymachines.com',
 	redirects: {
+		'/impressum': '/legal/',
 		'/posts/world-peace-impossibility-conjecture': '/posts/wpic/',
 	},
 	markdown: {
