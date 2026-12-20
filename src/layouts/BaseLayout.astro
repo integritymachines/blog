@@ -27,7 +27,12 @@ const title = pageTitle === 'Integrity Machines' ? pageTitle : `${pageTitle} | I
 		<Header />
 
 		<div class="content">
-			<slot />
+			<main>
+				<slot />
+			</main>
+			<footer class="site-footer">
+				<a href="/impressum/" lang="de">Impressum</a>
+			</footer>
 		</div>
 	</body>
 </html>

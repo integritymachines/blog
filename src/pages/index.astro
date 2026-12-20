@@ -7,6 +7,9 @@ const posts = [...publications].sort((a, b) =>
 ---
 
 <BaseLayout pageTitle="Integrity Machines">
+	<h1>Publications</h1>
+	<p>Research notes and technical writing from Integrity Machines.</p>
+
 	<ul class="post-list">
 		{posts.map(({ slug, article: { frontmatter } }) =>
 			<BlogPost url={`/posts/${slug}/`} title={frontmatter.title} date={frontmatter.pubDate} />
