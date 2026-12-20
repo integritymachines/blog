@@ -3,12 +3,18 @@ title: Article title
 pubDate: YYYY-MM-DD
 ---
 
-Opening paragraph: state the problem, result, or argument.
+## Abstract
 
-## First section
+<!-- TODO: State the claim, scope and strongest qualification. -->
 
-Develop the article here.
+## Argument
 
-## Conclusion
+<!-- TODO: Replace this heading and develop the argument. Show the sources, assumptions and calculations a reader needs. -->
 
-Summarize the result and its implications.
+## Hand notes
+
+<!-- TODO: Reserve this space for the author. Delete this comment even if the section stays empty. -->
+
+## Cites
+
+<!-- TODO: Cite the material used. Remove this section if there are no citations. -->

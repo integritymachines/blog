@@ -2,9 +2,6 @@ name: CI
 
 on:
   pull_request:
-  push:
-    branches:
-      - master
 
 permissions:
   contents: read
@@ -28,8 +25,5 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Check Astro and TypeScript
-        run: npm run check
-
-      - name: Build site
+      - name: Test, validate and build publications
         run: npm run build
