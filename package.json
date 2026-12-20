@@ -8,11 +8,15 @@
     "node": ">=22"
   },
   "scripts": {
+    "draft": "node scripts/articles.mjs draft",
+    "review": "node scripts/articles.mjs review",
+    "test": "node --test scripts/*.test.mjs",
     "dev": "astro dev",
-    "check": "astro check",
-    "build": "astro build",
+    "check": "node scripts/articles.mjs && astro check",
+    "build": "npm test && npm run check && astro build && node scripts/verify-routes.mjs",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "verify:live": "node scripts/verify-routes.mjs https://blog.integritymachines.com/"
   },
   "dependencies": {
     "@daiji256/rehype-mathml": "^1.2.1",
@@ -23,6 +27,12 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
-    "typescript": "^5.9.3"
+    "mdast-util-to-string": "^4.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
+    "typescript": "^5.9.3",
+    "unified": "^11.0.5",
+    "unist-util-visit": "^5.0.0",
+    "yaml": "^2.9.1"
   }
 }

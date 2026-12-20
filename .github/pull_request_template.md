@@ -1,14 +1,17 @@
-## Summary
+## Change
 
-<!-- What changed and why? -->
+What changed? For a correction, explain how the published result changes.
 
-## Verification
+## Checks
 
-- [ ] `npm run check`
-- [ ] `npm run build`
-- [ ] Production preview checked when relevant
-- [ ] Screenshots attached for visual changes
+- [ ] `npm run build` passed. Check the preview and add screenshots for visual changes.
 
-## Publication review
+## Article release
 
-<!-- For articles: name the domain reviewer and note any unresolved editorial questions. Delete if not applicable. -->
+Remove this section for infrastructure changes. Keep unpublished sources and private review notes out of this public PR.
+
+- [ ] I checked the rendered Markdown, figures, equations, links and citations on GitHub.
+- [ ] A domain reviewer checked the claim, evidence, calculations, limits and attribution.
+- [ ] The author approved this exact revision for publication.
+
+Record the reviewed commit, reviewer, decision and approval reference here. Recheck after edits. Merge only the approved revision.

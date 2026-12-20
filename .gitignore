@@ -26,3 +26,6 @@ pnpm-debug.log*
 
 # other stuff
 src/pages/posts/drafts/
+
+# Local manuscripts, excluded from publication
+/drafts/

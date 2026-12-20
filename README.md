@@ -1,34 +1,32 @@
 # Integrity Machines publications
 
-The source for Integrity Machines research notes and technical writing. The site is a small, static [Astro](https://astro.build) project with Markdown posts and MathML rendering.
+[The World Peace Impossibility Conjecture](posts/wpic.md) · [All articles](posts/) · [Publication guide](docs/PUBLISHING.md)
 
-To turn a discussion into an article, send `/blog` in the source chat and follow the [drafting guide](docs/PUBLISHING.md#draft-from-a-discussion).
+GitHub renders the articles. [Integrity Machines](https://blog.integritymachines.com/) redirects current and versioned links to their source files.
 
-## Local development
+## From discussion to publication
 
-Use Node.js 22 or newer.
+Use `/blog` in the source discussion. Review the draft there, then request a draft pull request when the text can be public. The author approves the exact revision before merge.
+
+For local writing, use a full checkout with Node.js 22 or newer.
 
 ```sh
 npm ci
-npm run dev
+npm run draft -- did-d "A working title"
+# Edit drafts/did-d.md, then check it locally
+npm run review -- did-d
 ```
 
-Before opening a pull request, run the same checks as CI:
+Follow [review and release](docs/PUBLISHING.md#review-and-release) to stage an approved manuscript. Everything in `posts/` is eligible for publication, regardless of date.
+
+## Verify the site
 
 ```sh
-npm run check
 npm run build
+npm run preview
 ```
 
-## Publish an article
-
-1. Copy [`docs/post-template.md`](docs/post-template.md) to `posts/<slug>.md`.
-2. Fill in the frontmatter and write the article in Markdown.
-3. Put article-specific images in `public/images/<slug>/` and reference them from `/images/<slug>/...`.
-4. Run the checks above and preview the production build with `npm run preview`.
-5. Open a pull request. Merging it makes the post eligible for the site's deployment process.
-
-See [`docs/PUBLISHING.md`](docs/PUBLISHING.md) for the editorial and technical checklist.
+The build runs tests, validates posts, checks Astro, generates citations from Git history and verifies the redirect targets. Run `npm run verify:live` on an up-to-date `master` after deployment.
 
 ## Project structure
 
