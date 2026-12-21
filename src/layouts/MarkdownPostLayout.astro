@@ -11,7 +11,7 @@ const authors = asList(frontmatter.author ?? frontmatter.authors, "oliverbeige")
 const affiliations = asList(frontmatter.affiliation ?? frontmatter.affiliations, "integritymachines");
 const published = frontmatter.pubDate.substring(0, 10);
 const github = "https://github.com/integritymachines/blog";
-const articleUrl = `/posts/${slug}/`;
+const articleUrl = `${import.meta.env.BASE_URL}posts/${slug}/`;
 const isHandle = (value: string) => /^[a-z\d]+(?:-[a-z\d]+)*$/i.test(value);
 ---
 <BaseLayout

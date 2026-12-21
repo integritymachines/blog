@@ -13,14 +13,14 @@ const title = pageTitle === 'Integrity Machines' ? pageTitle : `${pageTitle} | I
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:type" content={pageType} />
-		<link rel="stylesheet" href="/Temml-Latin-Modern.css" />
+		<link rel="stylesheet" href={`${import.meta.env.BASE_URL}Temml-Latin-Modern.css`} />
 		<title>{title}</title>
 	</head>
 	<body>
@@ -31,7 +31,7 @@ const title = pageTitle === 'Integrity Machines' ? pageTitle : `${pageTitle} | I
 				<slot />
 			</main>
 			<footer class="site-footer">
-				<a href="/legal/">Legal</a>
+				<a href={`${import.meta.env.BASE_URL}legal/`}>Legal</a>
 			</footer>
 		</div>
 	</body>

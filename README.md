@@ -1,8 +1,11 @@
 # Integrity Machines publications
 
-[The World Peace Impossibility Conjecture](posts/wpic.md) · [All articles](posts/) · [Publication guide](docs/PUBLISHING.md)
+Read the [HTML editions with typeset equations](https://integritymachines.github.io/blog/).
 
-GitHub renders the articles. [Integrity Machines](https://blog.integritymachines.com/) redirects current and versioned links to their source files.
+- [Diff in Diff without the Diff](https://integritymachines.github.io/blog/posts/did-d/)
+- [The World Peace Impossibility Conjecture](https://integritymachines.github.io/blog/posts/wpic/)
+
+[Markdown sources](posts/) · [Publication guide](docs/PUBLISHING.md)
 
 ## From discussion to publication
 
@@ -26,7 +29,7 @@ npm run build
 npm run preview
 ```
 
-The build runs tests, validates posts, checks Astro, generates citations from Git history and verifies the redirect targets. Run `npm run verify:live` on an up-to-date `master` after deployment.
+The build runs tests, validates posts, checks Astro, generates citations from Git history and checks the rendered pages and legacy redirects. Run `npm run verify:live` on an up-to-date `master` after deployment.
 
 ## Project structure
 

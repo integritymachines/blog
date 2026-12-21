@@ -3,19 +3,23 @@ import { defineConfig } from 'astro/config';
 import remarkMath from "remark-math";
 import temml from "temml"
 import rehypeMathML from "@daiji256/rehype-mathml";
+import { articleLinks } from './scripts/article-links.mjs';
 import { generatePostVersions } from './scripts/post-versions.mjs';
 
 generatePostVersions();
 
+const base = '/blog/';
+
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://blog.integritymachines.com',
+	site: 'https://integritymachines.github.io',
+	base,
 	redirects: {
-		'/impressum': '/legal/',
-		'/posts/world-peace-impossibility-conjecture': '/posts/wpic/',
+		'/impressum': `${base}legal/`,
+		'/posts/world-peace-impossibility-conjecture': `${base}posts/wpic/`,
 	},
 	markdown: {
-		remarkPlugins: [remarkMath],
+		remarkPlugins: [remarkMath, [articleLinks, { base }]],
 		rehypePlugins: [[rehypeMathML, {
 			macros: temml.definePreamble(`
 				\\renewcommand{\\reals}{\\mathbf{R}}

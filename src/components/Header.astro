@@ -3,7 +3,7 @@ import '../styles/global.css';
 import Navigation from './Navigation.astro';
 ---
 <header>
-    <a class="brand" href="/" aria-label="integrity machines home">
+    <a class="brand" href={import.meta.env.BASE_URL} aria-label="integrity machines home">
         <span class="target" aria-hidden="true"></span>
         <span class="wordmark">integrity machines</span>
     </a>

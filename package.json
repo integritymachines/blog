@@ -16,7 +16,7 @@
     "build": "npm test && npm run check && astro build && node scripts/verify-routes.mjs",
     "preview": "astro preview",
     "astro": "astro",
-    "verify:live": "node scripts/verify-routes.mjs https://blog.integritymachines.com/"
+    "verify:live": "node scripts/verify-routes.mjs https://integritymachines.github.io/blog/"
   },
   "dependencies": {
     "@daiji256/rehype-mathml": "^1.2.1",

@@ -10,7 +10,7 @@ What changed? For a correction, explain how the published result changes.
 
 Remove this section for infrastructure changes. Keep unpublished sources and private review notes out of this public PR.
 
-- [ ] I checked the rendered Markdown, figures, equations, links and citations on GitHub.
+- [ ] I checked the rendered HTML, figures, equations, links and citations in the Astro preview.
 - [ ] A domain reviewer checked the claim, evidence, calculations, limits and attribution.
 - [ ] The author approved this exact revision for publication.
 

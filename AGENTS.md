@@ -5,7 +5,7 @@ Editable Markdown articles live in `posts/`. In `src/`, use `pages/` for routes,
 
 ## Build, Test, and Development Commands
 - `npm install` – install dependencies once per environment.
-- `npm run dev` – start Astro in dev mode with hot-reload at `http://localhost:4321`.
+- `npm run dev` – start Astro in dev mode with hot-reload at `http://localhost:4321/blog/`.
 - `npm run build` – create a production build in `dist/`; run before publishing or reviewing major changes.
 - `npm run preview` – serve the built site locally to check production output.
 - `npm run astro -- check` – run Astro’s diagnostics (frontmatter, routing, TypeScript) before opening a PR.
@@ -14,7 +14,7 @@ Editable Markdown articles live in `posts/`. In `src/`, use `pages/` for routes,
 Follow Astro/Prettier defaults: two-space indentation in Markdown, CSS, and JavaScript; tabs are acceptable inside existing `.astro` markup—match surrounding code. Name components in PascalCase (e.g., `Navigation.astro`), layouts in PascalCase, and Markdown posts in kebab-case with publication dates encoded in frontmatter. Keep CSS class names lowercase-hyphenated. Co-locate shared styles in `src/styles/global.css` and import them explicitly.
 
 ## Testing Guidelines
-Run `npm test` for the publication tests. Validate changes by running `npm run build` followed by `npm run preview` and checking critical routes (`/`, `/posts/*`). The site redirects to GitHub. Inspect the actual Markdown there, including math in light and dark themes. Run `npm run verify:live` after deployment. When adding new content, lint prose for broken links and ensure images referenced in Markdown exist in `public/`.
+Run `npm test` for the publication tests. Validate changes by running `npm run build` followed by `npm run preview` and checking the index, articles and archived versions under `/blog/`. Inspect rendered math on narrow and wide screens. Run `npm run verify:live` after deployment. When adding new content, lint prose for broken links and ensure images referenced in Markdown exist in `public/`.
 
 ## Commit & Pull Request Guidelines
 Follow `docs/PUBLISHING.md` for editorial review. Keep drafts private until the author requests public staging. Require explicit author approval for the exact article revision before merging.
