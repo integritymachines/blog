@@ -9,11 +9,11 @@ affiliation: "@integritymachines"
 
 ## Abstract
 
-Parallel pretrends do not establish homogeneous treatment responses within the population. Universal treatment can then expose latent population heterogeneity orthogonal to treatment.
+Parallel pretrends do not establish homogeneous treatment responses within the population. Universal treatment can expose latent population heterogeneity orthogonal to treatment.
 
 ## 1. Universal treatment
 
-Staggered and attenuated treatment designs exploit differences in timing and intensity, respectively. Here the treatment path is identical across units in onset $t_0$, duration and intensity. We compare responses across groups defined by pre-treatment characteristics.
+Staggered and attenuated treatment designs exploit differences in timing and intensity, respectively. In DiD\D the treatment path is identical across units in onset $t_0$, duration and intensity. We compare responses across groups defined by pre-treatment characteristics.
 
 Let $i=1,\ldots,N$, $t\in\mathbb Z$. Fix a partition $g_i=g(\mathcal I_{i,t_0^-})$ using pre-treatment information. Write $\mathcal G$ for its $G\ge 2$ groups, $\pi_g=\Pr(g_i=g)>0$ and $E_g[X]=E[X\mid g_i=g]$. Assume integrability and no anticipation. For $K\ge 1$,
 
@@ -234,6 +234,8 @@ Under $A_1^+$, dynamic homogeneity is equivalent to $\mathcal I_h=0$ for every $
 These are population restrictions. Sample contrasts share a reference group and, across horizons, a baseline. A joint test requires a sampling model and an estimate of the covariance among contrasts. Positive sample dispersion alone cannot establish heterogeneity.
 
 ## 8. Hand notes
+
+Causal experiment design to link treatments to outcomes requires splitting the observed population into a treatment and a control group. Differences in outcomes ("post-trends") are attributed to the treatment if we can assume that the population is "sufficiently homogeneous", meaning the known heterogeneities can be controlled for. The counterfactual assumption is that if we split the population differently and expose a different subpopulation to the treatment, the difference in outcome will stay the same, just now observed in a different population split. In most experiments we don't have the luxury to run multiple experiments with different population splits, especially in observational studies where the experimenter has little or no control over the treatment we often have to make do with what we're provided. To get around this, "parallel pre-trends", the condition that under no treatment (meaning "before treatment") the population behaves the same (oder differences in behavior can be controlled for) is considered a sufficient test for population homogeneity regarding the experiment. This misses a critical test. Would the population still behave the same (or controllably different) if the treatment is introduced to the whole population. DiD\D then proposes a three-step experiment: no exposure (pre-trends), full exposure (latent heterogeneity test), partial exposure (post-trends). Lacking such an intermediate full exposure, we cannot empirically separate outcomes that were induced by the treatment from outcomes that expose unanticipated pre-existing latent heterogeneity in the population. Simple DiD design then simply lacks the external validity to describe the outcome to the treatment.
 
 ## Cites
 
