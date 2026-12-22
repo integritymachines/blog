@@ -15,7 +15,7 @@ Parallel pretrends do not establish homogeneous treatment responses within the p
 
 Staggered and attenuated treatment designs exploit differences in timing and intensity, respectively. In DiD\\D, the treatment path is identical across units in onset $t_0$, duration and intensity. We compare responses across groups defined by pre-treatment characteristics.
 
-Let $i=1,\ldots,N$, $t\in\mathbb Z$. Fix a partition $g_i=g(\mathcal I_{i,t_0^-})$ using pre-treatment information. Write $\mathcal G$ for its $G\ge 2$ groups, $\pi_g=\Pr(g_i=g)>0$ and $E_g[X]=E[X\mid g_i=g]$. Assume integrability and no anticipation. For $K\ge 1$,
+Let $i=1,\ldots,N$, $t\in\mathbb Z$. Fix a partition $g_i=g(\mathcal F_{i,t_0^-})$ using pre-treatment information. Write $\mathcal G$ for its $G\ge 2$ groups, $\pi_g=\Pr(g_i=g)>0$ and $E_g[X]=E[X\mid g_i=g]$. Assume integrability and no anticipation. For $K\ge 1$,
 
 $$
 D_{it}=D_t=\mathbf 1[t\ge t_0],\qquad
@@ -57,7 +57,7 @@ A_1(Q)\colon\quad \boldsymbol\mu_g=\boldsymbol\mu\quad\forall g
 \mathbf B_{gr}=\boldsymbol\Delta_{gr}\quad\forall g,r.
 $$
 
-Untreated levels may differ. Differences in untreated paths may cancel within the contrast.
+Untreated levels may differ. Differences in untreated paths may cancel within the contrast. Grouping on pre-treatment outcomes can violate $A_1(Q)$ through mean reversion.
 
 ## 2. DiD\\D
 
@@ -75,7 +75,7 @@ For example, let sectoral inflation rise by three percentage points in one group
 
 ## 3. Generalized DiD\\D
 
-**Proposition.** Under $A_1(Q)$ the panel identifies the group response vector $\boldsymbol\tau=(\boldsymbol\tau_g)_g$ up to a common translation. The identified configuration has $K(G-1)$ independent scalar coordinates.
+**Proposition.** Under $A_1(Q)$, with no bounds on $\mathbf Y_{it}(0)$, the panel identifies the group response vector $\boldsymbol\tau=(\boldsymbol\tau_g)_g$ up to a common translation. The identified configuration has $K(G-1)$ independent scalar coordinates.
 
 $$
 \mathcal R=[\boldsymbol\tau]_\sim,\qquad
@@ -179,7 +179,7 @@ Equality holds exactly when each centered response is constant over positively w
 
 ## 5. Joint sensitivity
 
-Replace $A_1^-\land A_1^+$ by $\mathbf m\in\mathcal M(M)$, where $M\ge 0$ and $\mathcal M(0)=\{\mathbf 0\}$. Each admissible array must arise from one set of untreated group paths,
+Relax $A_1^+$ to $\mathbf m\in\mathcal M(M)$, where $M\ge 0$ and $\mathcal M(0)$ contains exactly the arrays that vanish on $\mathcal H_+$. Each admissible array must arise from one set of untreated group paths,
 
 $$
 \mathbf m_{gr,h}=\mathbf u_{g,h}-\mathbf u_{r,h},\qquad
@@ -194,16 +194,16 @@ $$
 \mathbf m\in\mathcal M(M),\ \mathbf m_-=\mathbf B_-\}.
 $$
 
-The set is sharp. Retain the observed pre-treatment panel. For any admissible path matching $\mathbf B_-$ and each $h\ge 0$, assign every unit in group $g$ the untreated change $\mathbf u_{g,h}$ from baseline. Assign the residual change to treatment. This reproduces the panel and the candidate contrasts. At $M=0$ the set is $\{\mathbf B_+\}$ if $\mathbf B_-=\mathbf 0$ and empty otherwise. Calibration of $\mathcal M(M)$ is separate.
+The set is sharp. Retain the observed pre-treatment panel. For any admissible path matching $\mathbf B_-$ and each $h\ge 0$, assign every unit in group $g$ the untreated change $\mathbf u_{g,h}$ from baseline. Assign the residual change to treatment. This reproduces the panel and the candidate contrasts. At $M=0$ the set is $\{\mathbf B_+\}$, as in §4. Rambachan and Roth (2023) scale $\mathcal M(M)$ to the pre-treatment gaps.
 
 ## 6. Supply Chain Cascades
 
-In Supply Chain Cascades (SCC), expected changes in scarcity motivate the partition and the predicted signs. Let $Y_{it}=\pi_{it}$ denote sectoral inflation. Fix two nonempty groups $G^+,G^-$ from pre-event characteristics $Z_i^{\mathrm{pre}}$. With equal weights within groups,
+In Supply Chain Cascades (SCC), expected changes in scarcity motivate the partition and the predicted signs. Let $Y_{it}$ denote sectoral inflation. Fix two nonempty groups $G^+,G^-$ from pre-event characteristics $Z_i^{\mathrm{pre}}$. Treat the sectors as the population, with equal weights within groups, so that $E_\pm$ averages over $G^\pm$. Then
 
 $$
 \Gamma_h=
-\frac{1}{|G^+|}\sum_{i\in G^+}\pi_{i,t_0+h}
--\frac{1}{|G^-|}\sum_{i\in G^-}\pi_{i,t_0+h}.
+\frac{1}{|G^+|}\sum_{i\in G^+}Y_{i,t_0+h}
+-\frac{1}{|G^-|}\sum_{i\in G^-}Y_{i,t_0+h}.
 $$
 
 For fixed membership and weights, $\Gamma_h^{\mathrm{pre}}=\Gamma_{-1}$. Under $A_1^+$,
@@ -229,7 +229,7 @@ $$
 
 Excluding $g=r$ leaves $K(G-1)$ scalar restrictions. Within-group heterogeneity is unrestricted. In the binary scalar case $B_{+,-}\le 0$ refutes the joint prediction $A_1(Q)\land H_D$.
 
-Under $A_1^+$, dynamic homogeneity is equivalent to $\mathcal I_h=0$ for every $h\in\mathcal H_+$. Before treatment, $A_1^-\iff\mathbf B_-=\mathbf 0$. The baseline gap in changes is zero by construction. Even exact pre-treatment equality permits a group-specific untreated change at onset.
+Under $A_1^+$, dynamic homogeneity is equivalent to $\mathcal I_h=0$ for every $h\in\mathcal H_+$. Before treatment, $A_1^-\iff\mathbf B_-=\mathbf 0$. The baseline gap in changes is zero by construction. Even exact pre-treatment equality permits a group-specific untreated change at onset. With a single event, adding units to the groups does not remove it. Placebo onset dates before $t_0$ show how large such changes usually are.
 
 These are population restrictions. Sample contrasts share a reference group and, across horizons, a baseline. A joint test requires a sampling model and an estimate of the covariance among contrasts. Positive sample dispersion alone cannot establish heterogeneity.
 
@@ -241,15 +241,15 @@ The counterfactual assumption is that if we split the population differently and
 
 In most experiments, we don’t have the luxury of running multiple experiments with different population splits. Especially in observational studies, where the experimenter has little or no control over the treatment, we often have to make do with what we’re provided.
 
-To get around this, “parallel pre-trends” are considered a sufficient test for population homogeneity in the experiment. The condition is that under no treatment (meaning “before treatment”) the population behaves the same way (or differences in behavior can be controlled for).
+To get around this, “parallel pre-trends” are often treated as if they settled the question of population homogeneity. The condition is that under no treatment (meaning “before treatment”) the population behaves the same way (or differences in behavior can be controlled for).
 
 This misses a critical test. Would the population still behave the same way (or differ in ways we can control for) if the treatment were introduced to the whole population?
 
 DiD\\D then proposes a three-step experiment.
 
-1. No exposure (pre-trends)
-2. Full exposure (latent heterogeneity test)
-3. Partial exposure (post-trends)
+1. No exposure: does the population move in parallel? (pre-trends)
+2. Full exposure: does it still move in parallel? (latent heterogeneity test)
+3. Partial exposure: what does the treatment do? (post-trends)
 
 Without that intermediate full exposure, we cannot empirically separate outcomes induced by the treatment from outcomes that expose unanticipated pre-existing latent heterogeneity in the population. A simple DiD design then lacks the external validity to describe the population’s response to the treatment.
 
@@ -269,3 +269,4 @@ Without that intermediate full exposure, we cannot empirically separate outcomes
 - **Koopmans and Reiersøl (1950).** [*The Identification of Structural Characteristics*](https://doi.org/10.1214/aoms/1177729837), §2.3. Identification. A characteristic is identified if it agrees across all observationally equivalent structures. Here the relative responses agree while the common level can vary.
 - **Lehmann and Romano (2005).** [*Testing Statistical Hypotheses*](https://link.springer.com/book/10.1007/0-387-27605-X), 3rd ed., Example 6.2.1(i). Maximal invariance. Differences from a reference group distinguish all configurations up to common translation. Dispersion alone cannot do so.
 - **Manski (1990).** [*Nonparametric Bounds on Treatment Effects*](https://www.jstor.org/stable/2006592). Partial identification. Retain every relative response configuration compatible with the observations and the restrictions on missing counterfactuals.
+- **Rambachan and Roth (2023).** [*A More Credible Approach to Parallel Trends*](https://doi.org/10.1093/restud/rdad018), *The Review of Economic Studies* 90(5), 2555–2591. Sensitivity. Pre-treatment gaps bound the untreated gaps allowed after treatment.
